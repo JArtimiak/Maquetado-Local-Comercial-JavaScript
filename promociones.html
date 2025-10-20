@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Accesorios - Promociones</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header con logo y navegación -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="img/index/logo.png" alt="Tech Accesorios Logo" class="logo-img">
+            </div>
+            <nav>
+                <ul>
+                  <li><a href="index.html" class="nav-link">Home</a></li>
+                  <li><a href="nosotros.html" class="nav-link">Nosotros</a></li>
+                  <li><a href="productos.html" class="nav-link">Productos</a></li>
+                  <li><a href="promociones.html" class="nav-link active">Promociones</a></li>
+                  <li><a href="contacto.html" class="nav-link">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Sección Hero Promociones -->
+    <section class="hero-promociones">
+        <div class="container">
+            <h1>Calculadora de Ahorro</h1>
+            <p class="hero-subtitle">¡Seleccioná tus productos y descubrí cuánto podés ahorrar!</p>
+        </div>
+    </section>
+
+    <!-- Sección Calculadora de Promociones -->
+    <section class="calculadora-promo-section">
+        <div class="container">
+            <div class="calculadora-container">
+                <!-- Columna de Productos -->
+                <div class="columna-productos">
+                    <h2>1. Elegí tus productos</h2>
+                    <div class="productos-lista">
+                        <!-- Producto 1 -->
+                        <div class="producto-item" data-price="15000">
+                            <img src="img/productos/funda iphone.png" alt="Funda de iPhone">
+                            <div class="producto-info">
+                                <h3>Funda de iPhone</h3>
+                                <p class="precio">$15.000</p>
+                            </div>
+                            <div class="cantidad-selector">
+                                <label for="cantidad-1">Cant:</label>
+                                <input type="number" id="cantidad-1" min="0" value="0">
+                            </div>
+                        </div>
+                        <!-- Producto 2 -->
+                        <div class="producto-item" data-price="25000">
+                            <img src="img/productos/cable usb-c.png" alt="Cable USB-C">
+                            <div class="producto-info">
+                                <h3>Cable USB-C</h3>
+                                <p class="precio">$25.000</p>
+                            </div>
+                            <div class="cantidad-selector">
+                                <label for="cantidad-2">Cant:</label>
+                                <input type="number" id="cantidad-2" min="0" value="0">
+                            </div>
+                        </div>
+                        <!-- Producto 3 -->
+                        <div class="producto-item" data-price="45000">
+                            <img src="img/productos/cargador inalambrico.png" alt="Cargador Inalámbrico">
+                            <div class="producto-info">
+                                <h3>Cargador Inalámbrico</h3>
+                                <p class="precio">$45.000</p>
+                            </div>
+                            <div class="cantidad-selector">
+                                <label for="cantidad-3">Cant:</label>
+                                <input type="number" id="cantidad-3" min="0" value="0">
+                            </div>
+                        </div>
+                         <!-- Producto 4 -->
+                        <div class="producto-item" data-price="90000">
+                            <img src="img/index/auriculares inalam.png" alt="Auriculares">
+                            <div class="producto-info">
+                                <h3>Auriculares Inalámbricos</h3>
+                                <p class="precio">$90.000</p>
+                            </div>
+                            <div class="cantidad-selector">
+                                <label for="cantidad-4">Cant:</label>
+                                <input type="number" id="cantidad-4" min="0" value="0">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna de Promociones y Resultados -->
+                <div class="columna-calculo">
+                    <!-- Selección de Promoción -->
+                    <div class="promo-seleccion">
+                        <h2>2. Seleccioná una promoción</h2>
+                        <div class="opciones-promo">
+                            <div class="promo-opcion">
+                                <input type="radio" id="promo1" name="promocion" value="bogo50">
+                                <label for="promo1">Llevá 2 y obtené 50% OFF en el segundo de menor valor.</label>
+                            </div>
+                            <div class="promo-opcion">
+                                <input type="radio" id="promo2" name="promocion" value="3x2">
+                                <label for="promo2">3x2 en productos seleccionados (se bonifica el de menor valor).</label>
+                            </div>
+                            <div class="promo-opcion">
+                                <input type="radio" id="promo3" name="promocion" value="dto10">
+                                <label for="promo3">10% OFF en compras superiores a $30.000.</label>
+                            </div>
+                             <div class="promo-opcion">
+                                <input type="radio" id="promo-none" name="promocion" value="none" checked>
+                                <label for="promo-none">Ninguna (calcular solo total).</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botón de Cálculo -->
+                    <div class="boton-calcular">
+                        <button id="calcular-btn" class="btn-primary">Calcular Ahorro</button>
+                    </div>
+
+                    <!-- Resultados -->
+                    <div class="resultados-calculo">
+                        <h2>3. Resumen de tu compra</h2>
+                        <div class="linea-resultado">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">$0</span>
+                        </div>
+                        <div class="linea-resultado descuento">
+                            <span>Descuento aplicado:</span>
+                            <span id="descuento">$0</span>
+                        </div>
+                        <div class="linea-resultado total">
+                            <span>Total a pagar:</span>
+                            <span id="total-final">$0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Navegación</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="nosotros.html">Nosotros</a></li>
+                        <li><a href="productos.html">Productos</a></li>
+                        <li><a href="promociones.html">Promociones</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Productos</h3>
+                    <ul class="footer-links">
+                        <li><a href="productos.html#fundas">Fundas</a></li>
+                        <li><a href="productos.html#cargadores">Cargadores</a></li>
+                        <li><a href="productos.html#auriculares">Auriculares</a></li>
+                        <li><a href="productos.html#accesorios">Accesorios</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <div class="footer-contact">
+                        <p>📍 Lima 757, Buenos Aires</p>
+                        <p>📱 +54 11 3309-2239</p>
+                        <p>✉️ info@techaccesorios.com</p>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Síguenos</h3>
+                    <div class="footer-social">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Tech Accesorios. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="promociones.js"></script>
+</body>
+</html>
